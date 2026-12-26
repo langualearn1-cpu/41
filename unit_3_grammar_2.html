@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3: Grammar 2 | اختبار ضع دائرة التفاعلي الشامل (Just, Never & Present Perfect)</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js for Tactile Marker-Circle & Celebration Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Google Fonts: Cairo (Arabic) + Fredoka & Nunito (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Fredoka', 'Nunito', 'sans-serif'],
+                        bodyEn: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        olive: {
+                            50: '#f6f8f1',
+                            100: '#e9efe0',
+                            200: '#d3dfc2',
+                            500: '#74884c',
+                            600: '#5c6e3a',
+                            700: '#49582e',
+                            800: '#3a4625',
+                        },
+                        terra: {
+                            50: '#fdf5f0',
+                            100: '#fbe6db',
+                            500: '#b85630',
+                            600: '#9e4321',
+                            700: '#81361b',
+                        },
+                        warmcream: '#faf7f2',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top right, #f6f8f1 0%, #faf7f2 48%, #fdf5f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .en-text {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .en-sentence {
+            font-family: 'Nunito', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        /* =========================================================
+           HAND-DRAWN ANIMATED MARKER CIRCLE EFFECT
+           ========================================================= */
+        .circle-choice-btn {
+            position: relative;
+            transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+            isolation: isolate;
+        }
+
+        .circle-choice-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .marker-ring-svg {
+            position: absolute;
+            inset: -7px -10px;
+            width: calc(100% + 20px);
+            height: calc(100% + 14px);
+            pointer-events: none;
+            z-index: 20;
+            overflow: visible;
+        }
+
+        @keyframes drawMarkerLoop {
+            from {
+                stroke-dashoffset: 660;
+            }
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .marker-ring-path {
+            fill: none;
+            stroke-width: 4.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 660;
+            stroke-dashoffset: 0;
+            animation: drawMarkerLoop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+        }
+
+        /* Wavy red highlight for Mistake word in Section 6 */
+        .mistake-highlight {
+            position: relative;
+            display: inline-block;
+            padding: 0 6px;
+            border-radius: 6px;
+            background: #fee2e2;
+            color: #b91c1c;
+            text-decoration: wavy underline #ef4444;
+            text-underline-offset: 3px;
+        }
+
+        /* Confetti Overlay */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 120;
+        }
+
+        /* Custom sleek scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1ede6; }
+        ::-webkit-scrollbar-thumb { background: #b5be9e; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #74884c; }
+
+        /* Print Certificate Styles */
+        @media print {
+            header, .no-print, #toastContainer, #confettiCanvas {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            #certificateModal {
+                position: static !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Confetti Celebration Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none w-11/12 max-w-md no-print"></div>
+
+    <!-- ========================================================= -->
+    <!-- TOP STICKY EXAM HEADER & LIVE PROGRESS                    -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-olive-200/80 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Title & Badges -->
+                <div class="flex items-center gap-3">
+                    <div class="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-olive-600 to-olive-800 text-white shadow-md shrink-0">
+                        <span class="text-2xl">⭕</span>
+                        <span class="absolute -bottom-1 -left-1 bg-amber-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-lg border-2 border-white">35</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-xl font-black text-olive-800 leading-tight">
+                                اختبار القواعد 2 • ضع دائرة حول الإجابة الصحيحة
+                            </h1>
+                            <span class="en-text text-xs font-bold px-2.5 py-0.5 rounded-full bg-terra-100 text-terra-700 border border-terra-500/20">
+                                UNIT 3 – Grammar 2
+                            </span>
+                            <span class="en-text text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300/70">
+                                Top Goal 3 • Full Mark
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 font-semibold">
+                            الاستعداد للاختبارات المركزية • Present Perfect, Never, Just & Past Simple (الأوراق الثلاث كاملةً — 35 سؤالاً)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Mode, Timer, SFX, Reset, Score -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <!-- Instant Feedback vs Exam Mode -->
+                    <button id="modeToggleBtn" onclick="toggleFeedbackMode()" type="button"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-extrabold transition active:scale-95"
+                        title="التبديل بين وضع الاختبار والتصحيح الفوري أثناء الحل">
+                        <span id="modeIcon">🎯</span>
+                        <span id="modeLabel">وضع الاختبار</span>
+                    </button>
+
+                    <!-- Timer -->
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-extrabold" title="الوقت المنقضي">
+                        <span>⏱️</span>
+                        <span id="examTimer" class="en-text">00:00</span>
+                    </div>
+
+                    <!-- Audio SFX Toggle -->
+                    <button onclick="toggleSfx()" type="button" title="تشغيل أو كتم المؤثرات الصوتية"
+                        class="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition active:scale-95">
+                        <span id="sfxIcon" class="text-base">🔊</span>
+                    </button>
+
+                    <!-- Reset -->
+                    <button onclick="openResetModal()" type="button" title="إعادة الاختبار"
+                        class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition active:scale-95">
+                        <span>🔄</span>
+                        <span class="hidden sm:inline">إعادة</span>
+                    </button>
+
+                    <!-- Live Progress / Score -->
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-l from-amber-500 to-terra-500 text-white shadow-sm">
+                        <span class="text-base">🏆</span>
+                        <div class="leading-none">
+                            <div id="scorePillTitle" class="text-[10px] opacity-90 font-semibold">المُنجز</div>
+                            <div id="headerProgressValue" class="text-sm font-black en-text">0 / 35</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Progress Bar -->
+            <div class="w-full h-2.5 bg-olive-100 rounded-full overflow-hidden">
+                <div id="topProgressBar" class="h-full bg-gradient-to-l from-emerald-500 via-olive-500 to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MAIN EXAM WORKSPACE                                       -->
+    <!-- ========================================================= -->
+    <main class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+        <!-- ===================================================== -->
+        <!-- STUDENT INFO + MARKER COLOR + VOICE + GRAMMAR KEY     -->
+        <!-- ===================================================== -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-olive-200/80 shadow-sm space-y-4 no-print">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <!-- Student Name -->
+                <div class="md:col-span-4">
+                    <label class="block text-xs font-extrabold text-olive-800 mb-1">اسم الطالب / الطالبة <span class="en-text text-slate-400">(Name)</span></label>
+                    <input id="studentNameInput" type="text" placeholder="اكتب اسمك ليظهر في شهادة Full Mark..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-warmcream border border-olive-200 focus:border-olive-500 focus:ring-2 focus:ring-olive-200 outline-none text-sm font-bold">
+                </div>
+                <!-- Class -->
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-extrabold text-olive-800 mb-1">الصف <span class="en-text text-slate-400">(Class)</span></label>
+                    <input id="studentClassInput" type="text" placeholder="مثال: 6/A"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-warmcream border border-olive-200 focus:border-olive-500 focus:ring-2 focus:ring-olive-200 outline-none text-sm font-bold">
+                </div>
+                <!-- Marker Pen Color Picker -->
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-extrabold text-olive-800 mb-1">لون قلم الدائرة 🖍️</label>
+                    <div class="flex items-center gap-2 bg-warmcream border border-olive-200 rounded-xl px-3 py-2 justify-between">
+                        <button type="button" onclick="setMarkerColor('#b85630')" data-color="#b85630" class="marker-swatch w-7 h-7 rounded-full bg-[#b85630] ring-2 ring-offset-2 ring-slate-800 transition hover:scale-110" title="برتقالي ترابي"></button>
+                        <button type="button" onclick="setMarkerColor('#2563eb')" data-color="#2563eb" class="marker-swatch w-7 h-7 rounded-full bg-[#2563eb] transition hover:scale-110" title="أزرق ملكي"></button>
+                        <button type="button" onclick="setMarkerColor('#7c3aed')" data-color="#7c3aed" class="marker-swatch w-7 h-7 rounded-full bg-[#7c3aed] transition hover:scale-110" title="بنفسجي"></button>
+                        <button type="button" onclick="setMarkerColor('#db2777')" data-color="#db2777" class="marker-swatch w-7 h-7 rounded-full bg-[#db2777] transition hover:scale-110" title="وردي"></button>
+                        <button type="button" onclick="setMarkerColor('#0d9488')" data-color="#0d9488" class="marker-swatch w-7 h-7 rounded-full bg-[#0d9488] transition hover:scale-110" title="فيروزي"></button>
+                    </div>
+                </div>
+                <!-- Active Voice Selector -->
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-extrabold text-olive-800 mb-1">المتحدثة الصوتية</label>
+                    <div class="relative">
+                        <button id="activeVoiceBtn" onclick="toggleVoiceDropdown()" type="button"
+                            class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-indigo-50/90 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 transition active:scale-95">
+                            <span class="flex items-center gap-1.5 truncate">
+                                <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+                                    <path d="M21 15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/>
+                                    <path d="M3 15a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/>
+                                    <path d="M12 19a3 3 0 0 0 3-3"/>
+                                </svg>
+                                <span id="activeVoiceLabel" class="en-text text-xs font-bold truncate">Microsoft Ava (Natural)</span>
+                            </span>
+                            <span class="text-indigo-500 text-xs shrink-0">▾</span>
+                        </button>
+                        <div id="voiceDropdownMenu" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-indigo-100 p-2 z-50">
+                            <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-slate-100 mb-1">
+                                <span class="text-xs font-extrabold text-slate-700">اختيار المتحدثة</span>
+                                <button onclick="testActiveVoice()" type="button" class="text-xs font-bold px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">🔊 اختبار</button>
+                            </div>
+                            <div id="voiceOptionsList" class="max-h-52 overflow-y-auto space-y-1 p-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Grammar 2 Cheat-Sheet Strip + Expandable Irregular Verbs Card -->
+            <div class="rounded-2xl bg-gradient-to-l from-olive-50 via-warmcream to-amber-50/70 border border-olive-200/80 px-4 py-2.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-olive-900">
+                    <span class="flex items-center gap-1.5"><span>💡</span><span>القاعدة الذهبية (Just & Never):</span></span>
+                    <span class="en-text px-2.5 py-1 rounded-lg bg-white border border-olive-200">Subject + <b class="text-sky-700">have / has</b> + <b class="text-terra-600">just / never</b> + <b class="text-emerald-700">V3</b></span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-olive-200"><b class="en-text text-olive-700">just</b> = للتو (حدث انتهى الآن)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-olive-200"><b class="en-text text-rose-700">never</b> = أبداً (لم يحدث من قبل)</span>
+                    <button type="button" onclick="toggleIrregularDrawer()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold transition">
+                        📖 بطاقة الأفعال الشاذة V3
+                    </button>
+                </div>
+
+                <!-- Expandable Irregular Verbs Reference -->
+                <div id="irregularVerbsDrawer" class="hidden pt-2 border-t border-olive-200/70">
+                    <div dir="ltr" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-center en-text text-xs font-bold">
+                        <div class="bg-white rounded-xl p-2 border border-olive-200"><span class="text-slate-500">win ➔</span> <span class="text-emerald-700 font-black">won</span></div>
+                        <div class="bg-white rounded-xl p-2 border border-olive-200"><span class="text-slate-500">ride ➔</span> <span class="text-emerald-700 font-black">ridden</span></div>
+                        <div class="bg-white rounded-xl p-2 border border-olive-200"><span class="text-slate-500">eat ➔</span> <span class="text-emerald-700 font-black">eaten</span></div>
+                        <div class="bg-white rounded-xl p-2 border border-olive-200"><span class="text-slate-500">see ➔</span> <span class="text-emerald-700 font-black">seen</span></div>
+                        <div class="bg-white rounded-xl p-2 border border-olive-200"><span class="text-slate-500">fly ➔</span> <span class="text-emerald-700 font-black">flown</span></div>
+                        <div class="bg-white rounded-xl p-2 border border-olive-200"><span class="text-slate-500">go ➔</span> <span class="text-emerald-700 font-black">been / gone</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Navigation Tabs -->
+            <div class="pt-1 flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="switchView('all')" data-tab="all" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-700 text-white shadow-sm transition">
+                    📋 الاختبار كاملاً (35)
+                </button>
+                <button onclick="switchView('sec1')" data-tab="sec1" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-50 text-olive-800 hover:bg-olive-100 transition">
+                    1️⃣ اختر الإجابة <span id="badge-sec1" class="en-text text-[11px] opacity-80">(0/8)</span>
+                </button>
+                <button onclick="switchView('sec2')" data-tab="sec2" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-50 text-olive-800 hover:bg-olive-100 transition">
+                    2️⃣ have / has <span id="badge-sec2" class="en-text text-[11px] opacity-80">(0/6)</span>
+                </button>
+                <button onclick="switchView('sec3')" data-tab="sec3" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-50 text-olive-800 hover:bg-olive-100 transition">
+                    3️⃣ موضع just / never <span id="badge-sec3" class="en-text text-[11px] opacity-80">(0/6)</span>
+                </button>
+                <button onclick="switchView('sec4')" data-tab="sec4" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-50 text-olive-800 hover:bg-olive-100 transition">
+                    4️⃣ تصريف الفعل V3 <span id="badge-sec4" class="en-text text-[11px] opacity-80">(0/6)</span>
+                </button>
+                <button onclick="switchView('sec5')" data-tab="sec5" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-50 text-olive-800 hover:bg-olive-100 transition">
+                    5️⃣ الجملة الصحيحة <span id="badge-sec5" class="en-text text-[11px] opacity-80">(0/4)</span>
+                </button>
+                <button onclick="switchView('sec6')" data-tab="sec6" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-50 text-olive-800 hover:bg-olive-100 transition">
+                    6️⃣ تصحيح الخطأ <span id="badge-sec6" class="en-text text-[11px] opacity-80">(0/5)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- DYNAMIC 6 EXAM SECTIONS CONTAINER                     -->
+        <!-- ===================================================== -->
+        <div id="allSectionsContainer" class="space-y-6"></div>
+
+        <!-- ===================================================== -->
+        <!-- FINAL SUBMIT & CERTIFICATE ACTION BAR                 -->
+        <!-- ===================================================== -->
+        <section class="bg-gradient-to-l from-olive-800 via-olive-700 to-terra-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-5 no-print">
+            <div class="text-center sm:text-right space-y-1.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-extrabold">
+                    <span>🌟</span>
+                    <span>Keep It Up! • بالتوفيق والنجاح • Full Mark!</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black">هل وضعتَ الدائرة حول جميع الإجابات الصحيحة؟</h3>
+                <p class="text-xs sm:text-sm text-olive-100 font-semibold">
+                    اضغط لاعتماد إجاباتك في الأسئلة الـ 35، واستعراض التفسير النحوي لكل سؤال، وإصدار شهادة <span class="en-text font-bold text-amber-300">Full Mark</span>!
+                </p>
+            </div>
+            <button onclick="submitFullExam()" type="button"
+                class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-900 font-black text-base sm:text-lg shadow-lg transition transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shrink-0">
+                <span>🏆</span>
+                <span>تسليم الاختبار وعرض النتيجة</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- FINAL RESULT & FULL MARK CERTIFICATE MODAL                -->
+    <!-- ========================================================= -->
+    <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border-4 border-amber-300 overflow-hidden my-auto">
+            <!-- Certificate Banner -->
+            <div class="bg-gradient-to-l from-olive-800 via-olive-700 to-terra-600 p-6 text-center text-white relative">
+                <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black flex items-center justify-center transition">✕</button>
+                <div class="text-5xl mb-2" id="resultMedalEmoji">🏆</div>
+                <div class="inline-block px-4 py-1 rounded-full bg-amber-400 text-slate-900 font-black text-xs en-text mb-2">
+                    Top Goal 3 • UNIT 3 – Grammar 2 • FULL MARK
+                </div>
+                <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-black">أداء رائع ومميز!</h2>
+                <p id="resultStudentLine" class="text-sm text-amber-100 font-bold mt-1"></p>
+            </div>
+
+            <!-- Score Breakdown -->
+            <div class="p-6 space-y-5 bg-warmcream">
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-white rounded-2xl p-3.5 border border-olive-200 shadow-xs">
+                        <div class="text-xs text-slate-500 font-bold">الدرجة النهائية</div>
+                        <div id="finalScoreFraction" class="en-text text-2xl sm:text-3xl font-black text-olive-800 mt-1">0/35</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3.5 border border-olive-200 shadow-xs">
+                        <div class="text-xs text-slate-500 font-bold">النسبة المئوية</div>
+                        <div id="finalScorePercent" class="en-text text-2xl sm:text-3xl font-black text-terra-600 mt-1">0%</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3.5 border border-olive-200 shadow-xs">
+                        <div class="text-xs text-slate-500 font-bold">الزمن المستغرق</div>
+                        <div id="finalElapsedTime" class="en-text text-2xl sm:text-3xl font-black text-amber-600 mt-1">00:00</div>
+                    </div>
+                </div>
+
+                <!-- Per-Section Report -->
+                <div class="bg-white rounded-2xl p-4 border border-olive-200 space-y-2">
+                    <h4 class="text-sm font-black text-olive-800 mb-2">تحليل الأداء في المهارات النحوية الست:</h4>
+                    <div id="sectionBreakdownList" class="space-y-2 text-xs sm:text-sm font-bold"></div>
+                </div>
+
+                <!-- Modal Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1 no-print">
+                    <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-olive-700 hover:bg-olive-800 text-white text-sm font-extrabold transition">
+                        🔍 مراجعة الدوائر والشرح
+                    </button>
+                    <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 text-sm font-extrabold transition">
+                        🖨️ طباعة الشهادة
+                    </button>
+                    <button onclick="confirmResetExam()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-extrabold transition">
+                        🔄 محاولة جديدة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CUSTOM RESET CONFIRMATION MODAL (NO NATIVE confirm())     -->
+    <!-- ========================================================= -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-olive-200 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 text-3xl flex items-center justify-center">🔄</div>
+            <h3 class="text-lg font-black text-slate-800">إعادة الاختبار من البداية؟</h3>
+            <p class="text-xs sm:text-sm text-slate-500 font-bold">سيتم مسح جميع الدوائر المختارة وإعادة ضبط المؤقت لتبدأ محاولة جديدة.</p>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button onclick="closeResetModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm transition">إلغاء</button>
+                <button onclick="confirmResetExam()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm transition">نعم، أعد الاختبار</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER                                                    -->
+    <!-- ========================================================= -->
+    <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-500 font-semibold no-print">
+        اختبار القواعد التفاعلي الشامل لوحدة <span class="en-text font-bold text-olive-700">UNIT 3 – Grammar 2 (Present Perfect, Never, Just & Past Simple)</span> • Top Goal 3 • <span class="en-text font-bold text-terra-600">Keep It Up & Full Mark!</span> ✨
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT EXAM ENGINE (35 CIRCLE-THE-ANSWER QUESTIONS)   -->
+    <!-- ========================================================= -->
+    <script>
+        /* =========================================================
+           1. INLINE CRISP SVG ICONS MATCHING THE 3 WORKSHEETS
+           ========================================================= */
+        const ICONS = {
+            homework: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#eff6ff"/><rect x="14" y="12" width="32" height="40" rx="5" fill="#fff" stroke="#3b82f6" stroke-width="2.5"/><line x1="20" y1="22" x2="40" y2="22" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="30" x2="36" y2="30" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="38" x2="32" y2="38" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/><circle cx="46" cy="46" r="10" fill="#10b981"/><path d="M41.5 46l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            london: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#e0f2fe"/><polygon points="32,8 25,22 39,22" fill="#475569"/><rect x="24" y="22" width="16" height="34" rx="2" fill="#b45309" stroke="#78350f" stroke-width="2"/><circle cx="32" cy="30" r="5.5" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/><line x1="32" y1="30" x2="32" y2="27" stroke="#1e293b" stroke-width="1.5"/><line x1="32" y1="30" x2="35" y2="30" stroke="#1e293b" stroke-width="1.5"/><rect x="28" y="42" width="3" height="10" fill="#fef3c7"/><rect x="33" y="42" width="3" height="10" fill="#fef3c7"/></svg>`,
+            trophy: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#fefce8"/><path d="M20 20c-8 0-8 12 2 14M44 20c8 0 8 12-2 14" fill="none" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/><path d="M20 16h24v12c0 8-5 14-12 14s-12-6-12-14V16z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><rect x="29" y="42" width="6" height="8" fill="#eab308"/><rect x="20" y="49" width="24" height="7" rx="3" fill="#78350f"/></svg>`,
+            horse: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#fef3c7"/><text x="32" y="44" text-anchor="middle" font-size="34">🐎</text></svg>`,
+            morning: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#fef9c3"/><circle cx="20" cy="22" r="9" fill="#facc15" stroke="#f59e0b" stroke-width="2"/><polygon points="24,34 40,20 56,34" fill="#b85630"/><rect x="28" y="34" width="24" height="18" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="2"/><rect x="37" y="42" width="6" height="10" fill="#78350f"/></svg>`,
+            snow: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#e0f2fe"/><circle cx="32" cy="43" r="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/><circle cx="32" cy="26" r="8.5" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="24" y="13" width="16" height="5" rx="2" fill="#1e293b"/><rect x="27" y="9" width="10" height="6" rx="1.5" fill="#334155"/><circle cx="29" cy="25" r="1.4" fill="#1e293b"/><circle cx="35" cy="25" r="1.4" fill="#1e293b"/><polygon points="32,27 38,29 32,30" fill="#f97316"/><path d="M24 33h16" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+            lunch: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#fff7ed"/><circle cx="32" cy="34" r="15" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/><circle cx="32" cy="34" r="10" fill="#fed7aa"/><circle cx="29" cy="32" r="3" fill="#22c55e"/><circle cx="35" cy="36" r="3.5" fill="#ef4444"/><line x1="12" y1="20" x2="12" y2="48" stroke="#64748b" stroke-width="3" stroke-linecap="round"/><line x1="52" y1="20" x2="52" y2="48" stroke="#64748b" stroke-width="3" stroke-linecap="round"/></svg>`,
+            japan: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#e0f2fe"/><polygon points="8,52 28,22 48,52" fill="#64748b"/><polygon points="21,32 28,22 35,32 31,30 28,33 25,30" fill="#ffffff"/><rect x="38" y="34" width="3" height="18" fill="#dc2626"/><rect x="52" y="34" width="3" height="18" fill="#dc2626"/><rect x="34" y="32" width="25" height="3.5" rx="1" fill="#dc2626"/><rect x="37" y="38" width="19" height="2.5" fill="#dc2626"/></svg>`,
+            project: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#eff6ff"/><rect x="12" y="16" width="40" height="28" rx="4" fill="#1e293b"/><rect x="16" y="20" width="32" height="20" rx="2" fill="#38bdf8"/><path d="M8 46h48l-4 6H12z" fill="#64748b"/><circle cx="48" cy="18" r="7" fill="#facc15"/><text x="48" y="21" text-anchor="middle" font-size="10">✓</text></svg>`,
+            chess: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#fef3c7"/><polygon points="10,48 18,32 46,32 54,48" fill="#78350f"/><polygon points="20,34 30,34 28,40 16,40" fill="#fef3c7"/><polygon points="36,34 44,34 46,40 36,40" fill="#fef3c7"/><circle cx="26" cy="24" r="5" fill="#1e293b"/><rect x="23" y="29" width="6" height="9" fill="#1e293b"/><circle cx="40" cy="24" r="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/><rect x="37" y="29" width="6" height="9" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/></svg>`,
+            door: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#ecfdf5"/><rect x="20" y="12" width="28" height="42" rx="3" fill="#fff" stroke="#78350f" stroke-width="3"/><polygon points="34,14 47,12 47,54 34,50" fill="#b45309"/><circle cx="25" cy="28" r="4.5" fill="#2563eb"/><path d="M20 48l3-14h4l3 14" stroke="#2563eb" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+            makkah: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#fefce8"/><rect x="18" y="20" width="28" height="32" rx="2" fill="#1e293b"/><rect x="18" y="26" width="28" height="4" fill="#facc15"/><rect x="29" y="34" width="6" height="10" fill="#eab308"/><circle cx="14" cy="18" r="3" fill="#d97706"/><circle cx="50" cy="18" r="3" fill="#d97706"/></svg>`,
+            classroom: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#ecfdf5"/><rect x="10" y="14" width="44" height="28" rx="4" fill="#166534" stroke="#92400e" stroke-width="3"/><line x1="16" y1="24" x2="34" y2="24" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="31" x2="28" y2="31" stroke="#fde047" stroke-width="2" stroke-linecap="round"/><line x1="46" y1="26" x2="38" y2="52" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><polygon points="33,50 43,50 45,56 31,56" fill="#f59e0b"/></svg>`,
+            violin: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#fef3c7"/><g transform="rotate(35 30 32)"><rect x="28" y="8" width="4.5" height="17" rx="2" fill="#451a03"/><ellipse cx="30" cy="30" rx="8" ry="7" fill="#b45309" stroke="#78350f" stroke-width="1.8"/><ellipse cx="30" cy="43" rx="10" ry="9" fill="#b45309" stroke="#78350f" stroke-width="1.8"/><line x1="30" y1="11" x2="30" y2="46" stroke="#fef9c3" stroke-width="1.2"/></g><line x1="52" y1="12" x2="34" y2="54" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+            pyramid: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#bae6fd"/><rect x="0" y="44" width="64" height="20" rx="6" fill="#fcd34d"/><polygon points="8,48 26,20 44,48" fill="#d97706"/><polygon points="26,20 44,48 32,48" fill="#b45309"/><polygon points="32,50 46,28 58,50" fill="#f59e0b"/></svg>`,
+            plane: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#e0f2fe"/><text x="32" y="43" text-anchor="middle" font-size="32">✈️</text></svg>`,
+            tennis: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#f0fdf4"/><text x="32" y="43" text-anchor="middle" font-size="32">🎾</text></svg>`,
+            sentence: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#f5f3ff"/><text x="32" y="43" text-anchor="middle" font-size="28">✍️</text></svg>`,
+            snowflake: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#e0f2fe"/><text x="32" y="44" text-anchor="middle" font-size="32">❄️</text></svg>`
+        };
+
+        /* =========================================================
+           2. COMPLETE 35-QUESTION DATASET (ALL 3 WORKSHEETS OF
+              UNIT 3 – GRAMMAR 2, 100% CIRCLE-THE-ANSWER FORMAT!)
+           ========================================================= */
+        const SECTIONS = [
+            {
+                id: 1,
+                key: 'sec1',
+                titleEn: 'Choose the Correct Answer',
+                titleAr: 'القسم 1 • ضع دائرة حول الإجابة الصحيحة (الورقة الأولى)',
+                subtitleAr: 'انقر على الاختيار الصحيح لترسم حوله دائرة بقلم التحديد',
+                layout: 'inline',
+                questions: [
+                    {
+                        id: 's1q1', num: 1, icon: 'homework',
+                        before: 'I have', after: 'finished my homework.',
+                        options: ['never', 'just', 'yesterday', 'last'],
+                        answer: 'just',
+                        explainAr: 'نستخدم just للتعبير عن حدث انتهى للتو (أنهيت واجبي للتو)، بينما yesterday و last للماضي البسيط.'
+                    },
+                    {
+                        id: 's1q2', num: 2, icon: 'london',
+                        before: 'Sara has', after: 'visited London.',
+                        options: ['just', 'never', 'yesterday', 'ago'],
+                        answer: 'never',
+                        explainAr: 'نستخدم never للتعبير عن تجربة لم تحدث أبداً (سارة لم تزر لندن أبداً).'
+                    },
+                    {
+                        id: 's1q3', num: 3, icon: 'trophy',
+                        before: 'We have', after: 'won the match.',
+                        options: ['just', 'never', 'last', 'ago'],
+                        answer: 'just',
+                        explainAr: 'نستخدم just للتعبير عن الفوز بالمباراة للتو (لقد فزنا بالمباراة للتو).'
+                    },
+                    {
+                        id: 's1q4', num: 4, icon: 'horse',
+                        before: 'My brother has', after: 'ridden a horse.',
+                        options: ['Today', 'last', 'yesterday', 'never'],
+                        answer: 'never',
+                        explainAr: 'الظرف المناسب الوحيد للمضارع التام بين الخيارات هو never (أخي لم يركب حصاناً أبداً).'
+                    },
+                    {
+                        id: 's1q5', num: 5, icon: 'morning',
+                        before: 'She', after: 'returned this morning.',
+                        options: ['just', 'has just', 'have just', 'never'],
+                        answer: 'has just',
+                        explainAr: 'الفاعل المفرد She يحتاج الفعل المساعد has قبل just ثم التصريف الثالث (She has just returned).'
+                    },
+                    {
+                        id: 's1q6', num: 6, icon: 'snow',
+                        before: 'They have', after: 'seen snow before.',
+                        options: ['just', 'yesterday', 'never', 'ago'],
+                        answer: 'never',
+                        explainAr: 'وجود كلمة before يؤكد المعنى النفي للتجربة فنستخدم never (لم يروا الثلج من قبل أبداً).'
+                    },
+                    {
+                        id: 's1q7', num: 7, icon: 'lunch',
+                        before: 'Ali has', after: 'eaten lunch.',
+                        options: ['never', 'just', 'tomorrow', 'last'],
+                        answer: 'just',
+                        explainAr: 'نستخدم just للتعبير عن تناول الغداء للتو (علي تناول الغداء للتو).'
+                    },
+                    {
+                        id: 's1q8', num: 8, icon: 'japan',
+                        before: 'I have', after: 'been to Japan.',
+                        options: ['just', 'yesterday', 'this morning', 'never'],
+                        answer: 'never',
+                        explainAr: 'نستخدم never مع have been to للتحدث عن بلد لم نزره من قبل (لم أزر اليابان أبداً).'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                key: 'sec2',
+                titleEn: 'Complete the Sentences (have / has)',
+                titleAr: 'القسم 2 • ضع دائرة حول الفعل المساعد الصحيح: have أو has (الورقة 1 و 2)',
+                subtitleAr: 'انظر إلى الفاعل ثم ضع دائرة حول have (للجمع و I) أو has (للمفرد)',
+                layout: 'inline',
+                questions: [
+                    {
+                        id: 's2q1', num: 1, icon: 'project',
+                        before: 'I', after: 'just finished my project.',
+                        options: ['have', 'has'],
+                        answer: 'have',
+                        explainAr: 'الضمير I يأخذ دائماً have ➔ I have just finished my project.'
+                    },
+                    {
+                        id: 's2q2', num: 2, icon: 'chess',
+                        before: 'She', after: 'never played chess.',
+                        options: ['have', 'has'],
+                        answer: 'has',
+                        explainAr: 'الضمير المفرد She يأخذ has ➔ She has never played chess.'
+                    },
+                    {
+                        id: 's2q3', num: 3, icon: 'door',
+                        before: 'They', after: 'just arrived.',
+                        options: ['have', 'has'],
+                        answer: 'have',
+                        explainAr: 'الضمير الجمع They يأخذ have ➔ They have just arrived.'
+                    },
+                    {
+                        id: 's2q4', num: 4, icon: 'makkah',
+                        before: 'Ali', after: 'never visited Makkah.',
+                        options: ['have', 'has'],
+                        answer: 'has',
+                        explainAr: 'Ali اسم مفرد (بمعنى He) ➔ يأخذ has.'
+                    },
+                    {
+                        id: 's2q5', num: 5, icon: 'classroom',
+                        before: 'He', after: 'just cleaned our classroom.',
+                        options: ['have', 'has'],
+                        answer: 'has',
+                        explainAr: 'الضمير المفرد He يأخذ has ➔ He has just cleaned our classroom.'
+                    },
+                    {
+                        id: 's2q6', num: 6, icon: 'violin',
+                        before: 'My brother', after: 'never played the violin.',
+                        options: ['have', 'has'],
+                        answer: 'has',
+                        explainAr: 'My brother مفرد (بمعنى He) ➔ يأخذ has.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                key: 'sec3',
+                titleEn: 'Put «just» or «never» in the Correct Place',
+                titleAr: 'القسم 3 • ضع دائرة حول الجملة التي تضع just أو never في مكانها الصحيح (الورقة 2)',
+                subtitleAr: 'تذكّر: مكان just و never دائماً بين الفعل المساعد (have/has) والتصريف الثالث (V3)',
+                layout: 'stacked',
+                questions: [
+                    {
+                        id: 's3q1', num: 1, icon: 'homework',
+                        promptTag: 'ضع (just) في مكانها الصحيح:',
+                        promptLabel: 'I have finished my homework. (just)',
+                        options: [
+                            'I just have finished my homework.',
+                            'I have just finished my homework.',
+                            'I have finished just my homework.'
+                        ],
+                        answer: 'I have just finished my homework.',
+                        explainAr: 'تُوضع just مباشرة بعد have وقبل التصريف الثالث finished.'
+                    },
+                    {
+                        id: 's3q2', num: 2, icon: 'pyramid',
+                        promptTag: 'ضع (never) في مكانها الصحيح:',
+                        promptLabel: 'Sara has visited Egypt. (never)',
+                        options: [
+                            'Sara never has visited Egypt.',
+                            'Sara has visited never Egypt.',
+                            'Sara has never visited Egypt.'
+                        ],
+                        answer: 'Sara has never visited Egypt.',
+                        explainAr: 'تُوضع never مباشرة بين has والتصريف الثالث visited.'
+                    },
+                    {
+                        id: 's3q3', num: 3, icon: 'trophy',
+                        promptTag: 'ضع (just) في مكانها الصحيح:',
+                        promptLabel: 'They have won the prize. (just)',
+                        options: [
+                            'They have just won the prize.',
+                            'They just have won the prize.',
+                            'They have won just the prize.'
+                        ],
+                        answer: 'They have just won the prize.',
+                        explainAr: 'تُوضع just بين have والتصريف الثالث won.'
+                    },
+                    {
+                        id: 's3q4', num: 4, icon: 'plane',
+                        promptTag: 'ضع (never) في مكانها الصحيح:',
+                        promptLabel: 'My father has flown in a plane. (never)',
+                        options: [
+                            'My father never has flown in a plane.',
+                            'My father has never flown in a plane.',
+                            'My father has flown never in a plane.'
+                        ],
+                        answer: 'My father has never flown in a plane.',
+                        explainAr: 'تُوضع never بين has والتصريف الثالث flown.'
+                    },
+                    {
+                        id: 's3q5', num: 5, icon: 'lunch',
+                        promptTag: 'ضع (just) في مكانها الصحيح:',
+                        promptLabel: 'We have eaten lunch. (just)',
+                        options: [
+                            'We have eaten just lunch.',
+                            'We just have eaten lunch.',
+                            'We have just eaten lunch.'
+                        ],
+                        answer: 'We have just eaten lunch.',
+                        explainAr: 'تُوضع just بين have والتصريف الثالث eaten.'
+                    },
+                    {
+                        id: 's3q6', num: 6, icon: 'tennis',
+                        promptTag: 'ضع (never) في مكانها الصحيح:',
+                        promptLabel: 'Ali has played tennis. (never)',
+                        options: [
+                            'Ali has never played tennis.',
+                            'Ali never has played tennis.',
+                            'Ali has played never tennis.'
+                        ],
+                        answer: 'Ali has never played tennis.',
+                        explainAr: 'تُوضع never بين has والتصريف الثالث played.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                key: 'sec4',
+                titleEn: 'Complete the Sentences with the Correct Form of the Verb (V3)',
+                titleAr: 'القسم 4 • ضع دائرة حول التصريف الثالث الصحيح للفعل (الورقة 2 و 3)',
+                subtitleAr: 'انتبه للأفعال المنتظمة (+ed) والأفعال الشاذة (won, ridden, eaten, seen)',
+                layout: 'inline',
+                questions: [
+                    {
+                        id: 's4q1', num: 1, icon: 'homework',
+                        before: 'I have just', after: '(finish) my homework.',
+                        options: ['finish', 'finishes', 'finished', 'finishing'],
+                        answer: 'finished',
+                        explainAr: 'الفعل finish منتظم، وتصريفه الثالث هو finished.'
+                    },
+                    {
+                        id: 's4q2', num: 2, icon: 'london',
+                        before: 'Sara has never', after: '(visit) London.',
+                        options: ['visit', 'visited', 'visits', 'visiting'],
+                        answer: 'visited',
+                        explainAr: 'الفعل visit منتظم، وتصريفه الثالث هو visited.'
+                    },
+                    {
+                        id: 's4q3', num: 3, icon: 'trophy',
+                        before: 'They have just', after: '(win) the match.',
+                        options: ['win', 'winned', 'won', 'winning'],
+                        answer: 'won',
+                        explainAr: 'الفعل win شاذ: win ➔ won ➔ won.'
+                    },
+                    {
+                        id: 's4q4', num: 4, icon: 'horse',
+                        before: 'Ali has never', after: '(ride) a horse.',
+                        options: ['ride', 'rode', 'riding', 'ridden'],
+                        answer: 'ridden',
+                        explainAr: 'الفعل ride شاذ: ride ➔ rode ➔ ridden (التصريف الثالث).'
+                    },
+                    {
+                        id: 's4q5', num: 5, icon: 'lunch',
+                        before: 'We have just', after: '(eat) lunch.',
+                        options: ['eaten', 'ate', 'eat', 'eating'],
+                        answer: 'eaten',
+                        explainAr: 'الفعل eat شاذ: eat ➔ ate ➔ eaten (التصريف الثالث).'
+                    },
+                    {
+                        id: 's4q6', num: 6, icon: 'snow',
+                        before: 'My brother has never', after: '(see) snow.',
+                        options: ['see', 'saw', 'seen', 'seeing'],
+                        answer: 'seen',
+                        explainAr: 'الفعل see شاذ: see ➔ saw ➔ seen (التصريف الثالث).'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                key: 'sec5',
+                titleEn: 'Choose the Correct Sentence',
+                titleAr: 'القسم 5 • ضع دائرة حول الجملة الصحيحة نحوياً (الورقة 3)',
+                subtitleAr: 'قارن بين الجملتين (a) و (b) ثم ضع دائرة حول الجملة الصحيحة في المضارع التام',
+                layout: 'stacked',
+                questions: [
+                    {
+                        id: 's5q1', num: 1, icon: 'sentence',
+                        promptTag: 'اختر الجملة الصحيحة:',
+                        promptLabel: 'Sentence 1',
+                        options: [
+                            'I have just finished my homework.',
+                            'I have finished just my homework.'
+                        ],
+                        answer: 'I have just finished my homework.',
+                        explainAr: 'الصواب أن تأتي just بين have و finished وليس بعد الفعل.'
+                    },
+                    {
+                        id: 's5q2', num: 2, icon: 'pyramid',
+                        promptTag: 'اختر الجملة الصحيحة:',
+                        promptLabel: 'Sentence 2',
+                        options: [
+                            'Sara never has visited Egypt.',
+                            'Sara has never visited Egypt.'
+                        ],
+                        answer: 'Sara has never visited Egypt.',
+                        explainAr: 'الصواب أن تأتي never بعد has وليس قبلها.'
+                    },
+                    {
+                        id: 's5q3', num: 3, icon: 'door',
+                        promptTag: 'اختر الجملة الصحيحة:',
+                        promptLabel: 'Sentence 3',
+                        options: [
+                            'They have just arrived.',
+                            'They just have arrived.'
+                        ],
+                        answer: 'They have just arrived.',
+                        explainAr: 'الصواب أن تأتي just بعد have مباشرة (have just arrived).'
+                    },
+                    {
+                        id: 's5q4', num: 4, icon: 'morning',
+                        promptTag: 'اختر الجملة الصحيحة:',
+                        promptLabel: 'Sentence 4',
+                        options: [
+                            'Ali has just returned this morning.',
+                            'Ali just returned this morning.'
+                        ],
+                        answer: 'Ali has just returned this morning.',
+                        explainAr: 'في قاعدة المضارع التام (Present Perfect) نستخدم has + just + التصريف الثالث (returned).'
+                    }
+                ]
+            },
+            {
+                id: 6,
+                key: 'sec6',
+                titleEn: 'Correct the Mistake',
+                titleAr: 'القسم 6 • ضع دائرة حول التصحيح الصحيح للخطأ (الورقة 3)',
+                subtitleAr: 'انظر إلى الكلمة الخاطئة المظلّلة بالأحمر ثم ضع دائرة حول البديل الصحيح',
+                layout: 'mistake',
+                questions: [
+                    {
+                        id: 's6q1', num: 1, icon: 'london',
+                        before: 'I have never', wrongWord: 'went', after: 'to London.',
+                        options: ['been', 'go', 'going', 'goes'],
+                        answer: 'been',
+                        explainAr: 'الخطأ في went لأنها ماضٍ بسيط؛ ومع التجارب في المضارع التام نستخدم التصريف الثالث been ➔ I have never been to London.'
+                    },
+                    {
+                        id: 's6q2', num: 2, icon: 'homework',
+                        before: 'She has just', wrongWord: 'finish', after: 'her homework.',
+                        options: ['finishes', 'finished', 'finishing', 'have'],
+                        answer: 'finished',
+                        explainAr: 'بعد has just يجب استخدام التصريف الثالث للفعل (V3) ➔ finished.'
+                    },
+                    {
+                        id: 's6q3', num: 3, icon: 'door',
+                        before: 'They', wrongWord: 'has', after: 'just arrived.',
+                        options: ['have', 'is', 'are', 'arriving'],
+                        answer: 'have',
+                        explainAr: 'الضمير الجمع They يأخذ have وليس has ➔ They have just arrived.'
+                    },
+                    {
+                        id: 's6q4', num: 4, icon: 'lunch',
+                        before: 'We have just', wrongWord: 'eat', after: 'lunch.',
+                        options: ['ate', 'eats', 'eaten', 'eating'],
+                        answer: 'eaten',
+                        explainAr: 'التصريف الثالث (V3) من الفعل الشاذ eat هو eaten ➔ We have just eaten lunch.'
+                    },
+                    {
+                        id: 's6q5', num: 5, icon: 'snowflake',
+                        before: 'My father has never', wrongWord: 'saw', after: 'snow.',
+                        options: ['see', 'sees', 'seeing', 'seen'],
+                        answer: 'seen',
+                        explainAr: 'الخطأ في saw (ماضٍ بسيط)؛ التصريف الثالث (V3) من see هو seen ➔ My father has never seen snow.'
+                    }
+                ]
+            }
+        ];
+
+        const OPTION_LETTERS = ['a', 'b', 'c', 'd'];
+        const TOTAL_QUESTIONS = SECTIONS.reduce((sum, s) => sum + s.questions.length, 0);
+
+        /* =========================================================
+           3. LIVE EXAM STATE
+           ========================================================= */
+        const state = {
+            answers: {},           // qId -> selected option string
+            gradedSections: {},    // secId -> boolean
+            examSubmitted: false,
+            instantMode: false,    // false = Exam Mode, true = Instant Practice Mode
+            markerColor: '#b85630',
+            currentView: 'all',
+            secondsElapsed: 0,
+            timerInterval: null,
+            sfxEnabled: true
+        };
+
+        /* =========================================================
+           4. TONE.JS MARKER & CELEBRATION SFX + MICROSOFT AVA TTS
+           ========================================================= */
+        let toneStarted = false;
+        const PREFERRED_VOICE_NAME = 'Microsoft Ava Multilingual Online (Natural) - English (United States)';
+        let selectedVoiceName = null;
+        let availableVoices = [];
+
+        async function playSound(type) {
+            if (!state.sfxEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (!toneStarted) {
+                    await Tone.start();
+                    toneStarted = true;
+                }
+                const now = Tone.now();
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.01, decay: 0.12, sustain: 0.04, release: 0.2 }
+                }).toDestination();
+                synth.volume.value = -10;
+
+                if (type === 'circle') {
+                    synth.triggerAttackRelease('D5', '32n', now);
+                    synth.triggerAttackRelease('A5', '32n', now + 0.055);
+                } else if (type === 'success') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.08);
+                    synth.triggerAttackRelease('G5', '16n', now + 0.16);
+                    synth.triggerAttackRelease('C6', '8n', now + 0.24);
+                } else if (type === 'error') {
+                    synth.triggerAttackRelease('E3', '16n', now);
+                    synth.triggerAttackRelease('C3', '8n', now + 0.11);
+                } else if (type === 'fanfare') {
+                    synth.triggerAttackRelease(['C4', 'E4', 'G4'], '16n', now);
+                    synth.triggerAttackRelease(['D4', 'F4', 'A4'], '16n', now + 0.14);
+                    synth.triggerAttackRelease(['E4', 'G4', 'B4'], '16n', now + 0.28);
+                    synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '2n', now + 0.42);
+                }
+            } catch (e) { /* Gracefully ignore */ }
+        }
+
+        function findAvaVoice(voices) {
+            return voices.find(v => v.name === PREFERRED_VOICE_NAME)
+                || voices.find(v => /Microsoft\s+Ava\s+Multilingual/i.test(v.name))
+                || voices.find(v => /Ava/i.test(v.name) && /Natural/i.test(v.name) && /^en/i.test(v.lang))
+                || voices.find(v => /Ava/i.test(v.name) && /^en/i.test(v.lang))
+                || null;
+        }
+
+        function loadSpeechVoices() {
+            if (!('speechSynthesis' in window)) return;
+            availableVoices = window.speechSynthesis.getVoices();
+            if (!selectedVoiceName && availableVoices.length) {
+                const ava = findAvaVoice(availableVoices);
+                if (ava) selectedVoiceName = ava.name;
+            }
+            updateActiveVoiceUI();
+        }
+
+        if ('speechSynthesis' in window) {
+            loadSpeechVoices();
+            window.speechSynthesis.onvoiceschanged = loadSpeechVoices;
+        }
+
+        function getBestEnVoice() {
+            if (!availableVoices.length && 'speechSynthesis' in window) {
+                availableVoices = window.speechSynthesis.getVoices();
+                if (!selectedVoiceName && availableVoices.length) {
+                    const ava = findAvaVoice(availableVoices);
+                    if (ava) selectedVoiceName = ava.name;
+                }
+            }
+            if (!availableVoices.length) return null;
+            if (selectedVoiceName) {
+                const chosen = availableVoices.find(v => v.name === selectedVoiceName);
+                if (chosen) return chosen;
+            }
+            return findAvaVoice(availableVoices)
+                || availableVoices.find(v => /en[-_]US/i.test(v.lang) && /Natural|Google|Samantha|Microsoft Aria|Zira/i.test(v.name))
+                || availableVoices.find(v => /^en/i.test(v.lang))
+                || null;
+        }
+
+        function updateActiveVoiceUI() {
+            const labelEl = document.getElementById('activeVoiceLabel');
+            const listEl = document.getElementById('voiceOptionsList');
+            const currentVoice = getBestEnVoice();
+            if (labelEl) {
+                labelEl.textContent = currentVoice
+                    ? currentVoice.name.replace(/Microsoft\s+/i, '').replace(/\s*-\s*English.*/i, '')
+                    : 'Microsoft Ava (Natural)';
+            }
+            if (listEl) {
+                const enVoices = availableVoices.filter(v => /^en/i.test(v.lang)).sort((a, b) => {
+                    const aAva = /Ava/i.test(a.name) ? -1 : 0;
+                    const bAva = /Ava/i.test(b.name) ? -1 : 0;
+                    if (aAva !== bAva) return aAva - bAva;
+                    return (/Natural|Online/i.test(a.name) ? -1 : 0) - (/Natural|Online/i.test(b.name) ? -1 : 0);
+                });
+                if (!enVoices.length) {
+                    listEl.innerHTML = `<div class="text-xs text-slate-500 p-2 text-center font-semibold">يُنصح بمتصفح Microsoft Edge لتفعيل صوت Ava الطبيعي</div>`;
+                    return;
+                }
+                listEl.innerHTML = enVoices.map(v => {
+                    const active = currentVoice && currentVoice.name === v.name;
+                    const escaped = v.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    return `<button type="button" onclick="selectEnglishVoice('${escaped}')" class="w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between gap-2 ${active ? 'bg-indigo-100 text-indigo-900' : 'hover:bg-slate-50 text-slate-700'}"><span class="en-text truncate">${v.name}</span>${active ? '<span class="text-indigo-600">✓</span>' : ''}</button>`;
+                }).join('');
+            }
+        }
+
+        function toggleVoiceDropdown() {
+            const menu = document.getElementById('voiceDropdownMenu');
+            if (!menu) return;
+            loadSpeechVoices();
+            menu.classList.toggle('hidden');
+        }
+
+        function selectEnglishVoice(name) {
+            selectedVoiceName = name;
+            updateActiveVoiceUI();
+            document.getElementById('voiceDropdownMenu')?.classList.add('hidden');
+            showToast('تم تفعيل المتحدثة: ' + name, 'success');
+            testActiveVoice();
+        }
+
+        function testActiveVoice() {
+            speakEn('I have just finished my homework! Circle the correct answer!');
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('voiceDropdownMenu');
+            const btn = document.getElementById('activeVoiceBtn');
+            if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        function speakEn(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = 0.92;
+            utter.pitch = 1.0;
+            const voice = getBestEnVoice();
+            if (voice) {
+                utter.voice = voice;
+                if (voice.lang) utter.lang = voice.lang;
+            }
+            window.speechSynthesis.speak(utter);
+        }
+
+        /* =========================================================
+           5. HAND-DRAWN SVG MARKER CIRCLE GENERATOR
+           ========================================================= */
+        function getHandDrawnCircleSVG(strokeColor, isWide = false) {
+            const pathD = isWide
+                ? 'M 14,22 C 12,5 70,3 155,4 C 240,5 292,7 290,23 C 288,39 230,42 148,41 C 62,40 12,37 16,20 C 18,12 45,7 82,6'
+                : 'M 12,24 C 10,6 50,3 102,4 C 154,5 190,8 188,24 C 186,40 148,43 96,42 C 44,41 10,38 14,21 C 16,13 38,8 62,7';
+            const vb = isWide ? '0 0 304 46' : '0 0 200 46';
+            return `
+                <svg class="marker-ring-svg" viewBox="${vb}" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="marker-ring-path" d="${pathD}" stroke="${strokeColor}" />
+                </svg>
+            `;
+        }
+
+        /* =========================================================
+           6. RENDER ALL 6 SECTIONS (35 CIRCLE QUESTIONS)
+           ========================================================= */
+        function getQuestionSpeechText(sec, q) {
+            const chosen = state.answers[q.id];
+            const wordToSpeak = chosen || 'blank';
+            if (sec.layout === 'stacked') {
+                return chosen || q.answer;
+            }
+            if (sec.layout === 'mistake') {
+                return `${q.before} ${chosen || q.wrongWord} ${q.after}`.replace(/\s+\./g, '.');
+            }
+            const cleanAfter = q.after.replace(/\([a-z]+\)\s*/i, '');
+            return `${q.before} ${wordToSpeak} ${cleanAfter}`.replace(/\s+\./g, '.');
+        }
+
+        function renderAllSections() {
+            const container = document.getElementById('allSectionsContainer');
+            if (!container) return;
+
+            container.innerHTML = SECTIONS.map(sec => {
+                const isHidden = state.currentView !== 'all' && state.currentView !== sec.key;
+                const secGraded = Boolean(state.gradedSections[sec.id]);
+
+                const questionsHTML = sec.questions.map(q => {
+                    const chosen = state.answers[q.id];
+                    const showGrade = secGraded || state.examSubmitted || (state.instantMode && Boolean(chosen));
+                    const isRight = showGrade && chosen === q.answer;
+                    const isWrong = showGrade && chosen && chosen !== q.answer;
+                    const isUnansweredGraded = showGrade && !chosen;
+
+                    let cardBorder = 'border-olive-100 bg-warmcream/70';
+                    if (isRight) cardBorder = 'border-emerald-400 bg-emerald-50/55';
+                    else if (isWrong || isUnansweredGraded) cardBorder = 'border-rose-400 bg-rose-50/50';
+
+                    // Build prompt HTML based on layout
+                    let promptHTML = '';
+                    if (sec.layout === 'stacked') {
+                        promptHTML = `
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-extrabold text-olive-700 bg-olive-100 px-2.5 py-1 rounded-lg">${q.promptTag}</span>
+                                ${sec.id === 3 ? `<span dir="ltr" class="en-sentence text-sm sm:text-base font-extrabold text-slate-900 bg-white px-3.5 py-1 rounded-xl border border-olive-200 shadow-2xs">${q.promptLabel.replace(/\((just|never)\)/g, '<span class="text-terra-600 font-black">($1)</span>')}</span>` : ''}
+                            </div>
+                        `;
+                    } else if (sec.layout === 'mistake') {
+                        promptHTML = `
+                            <div dir="ltr" class="en-sentence text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed">
+                                <span>${q.before}</span>
+                                <span class="mistake-highlight mx-1">${q.wrongWord}</span>
+                                <span>${q.after}</span>
+                                ${chosen ? `<span class="inline-flex items-center gap-1 mx-2 px-2.5 py-0.5 rounded-lg text-sm font-black ${showGrade ? (isRight ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800') : 'bg-amber-100 text-amber-900'}">➜ ${chosen}</span>` : ''}
+                            </div>
+                        `;
+                    } else {
+                        const blankPill = chosen
+                            ? `<span class="inline-block mx-1.5 px-3 py-0.5 rounded-xl border-2 en-text font-bold text-sm sm:text-base ${showGrade ? (isRight ? 'border-emerald-500 bg-emerald-100 text-emerald-900' : 'border-rose-500 bg-rose-100 text-rose-900') : 'border-amber-400 bg-amber-50 text-terra-700'}">${chosen}</span>`
+                            : `<span class="inline-block mx-1.5 px-4 border-b-2 border-dashed border-terra-500 text-terra-500/70 en-text text-sm">_______</span>`;
+                        promptHTML = `
+                            <div dir="ltr" class="en-sentence text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed">
+                                <span>${q.before}</span>${blankPill}<span>${q.after}</span>
+                            </div>
+                        `;
+                    }
+
+                    // Circleable options
+                    const isWide = sec.layout === 'stacked';
+                    const optionsContainerClass = isWide
+                        ? (sec.id === 5 ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2' : 'grid grid-cols-1 gap-3 pt-2')
+                        : 'flex flex-wrap items-center gap-3.5 pt-2';
+
+                    const optionsHTML = q.options.map((opt, idx) => {
+                        const letter = OPTION_LETTERS[idx];
+                        const isSelected = chosen === opt;
+                        const isCorrectOpt = opt === q.answer;
+                        const escapedOpt = opt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+                        let ringSVG = '';
+                        let btnStyle = 'bg-white border-olive-200 text-slate-800 hover:border-amber-400 hover:bg-amber-50/50';
+
+                        if (showGrade) {
+                            if (isSelected && isCorrectOpt) {
+                                ringSVG = getHandDrawnCircleSVG('#10b981', isWide);
+                                btnStyle = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-black';
+                            } else if (isSelected && !isCorrectOpt) {
+                                ringSVG = getHandDrawnCircleSVG('#ef4444', isWide);
+                                btnStyle = 'bg-rose-50 border-rose-400 text-rose-900 line-through';
+                            } else if (!isSelected && isCorrectOpt) {
+                                ringSVG = getHandDrawnCircleSVG('#10b981', isWide);
+                                btnStyle = 'bg-emerald-50/80 border-emerald-400 text-emerald-900 font-black';
+                            } else {
+                                btnStyle = 'bg-white/60 border-slate-200 text-slate-400';
+                            }
+                        } else if (isSelected) {
+                            ringSVG = getHandDrawnCircleSVG(state.markerColor, isWide);
+                            btnStyle = 'bg-amber-50/90 border-transparent text-slate-900 font-black shadow-xs';
+                        }
+
+                        return `
+                            <button type="button" onclick="selectCircleOption(${sec.id}, '${q.id}', '${escapedOpt}')"
+                                class="circle-choice-btn ${btnStyle} ${isWide ? 'w-full text-left px-4 py-2.5' : 'px-4 py-2 min-w-[96px]'} rounded-full border-2 en-text text-sm sm:text-base font-bold flex items-center gap-2 cursor-pointer">
+                                <span class="w-6 h-6 rounded-full ${isSelected ? 'bg-slate-800 text-white' : 'bg-olive-100 text-olive-800'} text-xs font-black flex items-center justify-center shrink-0">${letter})</span>
+                                <span class="${isWide ? 'en-sentence font-extrabold text-sm sm:text-base' : ''}">${opt}</span>
+                                ${showGrade && isCorrectOpt ? '<span class="ml-auto text-emerald-600 text-sm font-black">✓</span>' : ''}
+                                ${showGrade && isSelected && !isCorrectOpt ? '<span class="ml-auto text-rose-600 text-sm font-black">✗</span>' : ''}
+                                ${ringSVG}
+                            </button>
+                        `;
+                    }).join('');
+
+                    const speakStr = getQuestionSpeechText(sec, q).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+                    return `
+                        <div class="rounded-2xl border-2 ${cardBorder} p-4 transition space-y-2.5">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3 flex-1">
+                                    <span class="w-8 h-8 rounded-full bg-terra-500 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs">${q.num}</span>
+                                    <div class="w-11 h-11 rounded-xl overflow-hidden border border-olive-200/80 bg-white shrink-0">${ICONS[q.icon]}</div>
+                                    <div class="flex-1">${promptHTML}</div>
+                                </div>
+                                <button type="button" onclick="speakEn('${speakStr}')" title="استمع للجملة"
+                                    class="w-9 h-9 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-sm flex items-center justify-center shrink-0 transition active:scale-95">
+                                    🔊
+                                </button>
+                            </div>
+
+                            <!-- Circleable Choices -->
+                            <div dir="ltr" class="${optionsContainerClass} pl-0 sm:pl-14">
+                                ${optionsHTML}
+                            </div>
+
+                            <!-- Grammar Coach Explanation -->
+                            ${showGrade ? `
+                                <div class="mt-2 pt-2 border-t ${isRight ? 'border-emerald-200 text-emerald-800' : 'border-rose-200 text-rose-800'} text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                                    <span>${isRight ? '✅ إجابة صحيحة!' : '💡 التفسير النحوي:'}</span>
+                                    <span>${q.explainAr}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <section id="${sec.key}" class="${isHidden ? 'hidden' : ''} bg-white rounded-3xl p-5 sm:p-7 border-2 border-olive-200/80 shadow-sm space-y-5">
+                        <!-- Section Header -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-olive-100 pb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-terra-500 to-terra-700 text-white font-black text-xl flex items-center justify-center shadow-sm shrink-0">${sec.id}</span>
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h2 class="en-text text-lg sm:text-xl font-bold text-olive-800">${sec.titleEn}</h2>
+                                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">⭕ ضع دائرة</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-500 font-bold">${sec.titleAr} — ${sec.subtitleAr}</p>
+                                </div>
+                            </div>
+                            <button onclick="checkSection(${sec.id})" type="button"
+                                class="px-4 py-2 rounded-xl bg-olive-700 hover:bg-olive-800 text-white text-xs font-extrabold transition active:scale-95 shadow-xs">
+                                ✓ تحقق من القسم ${sec.id}
+                            </button>
+                        </div>
+
+                        <!-- Questions List -->
+                        <div class="space-y-3.5">
+                            ${questionsHTML}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================
+           7. USER INTERACTIONS: CIRCLING, MARKER COLOR & MODES
+           ========================================================= */
+        function selectCircleOption(secId, qId, optionValue) {
+            state.answers[qId] = optionValue;
+            if (!state.instantMode) {
+                state.gradedSections[secId] = false;
+                playSound('circle');
+            } else {
+                const sec = SECTIONS.find(s => s.id === secId);
+                const q = sec?.questions.find(item => item.id === qId);
+                if (q && q.answer === optionValue) playSound('success');
+                else playSound('error');
+            }
+
+            renderAllSections();
+            updateGlobalProgress();
+        }
+
+        function setMarkerColor(hex) {
+            state.markerColor = hex;
+            document.querySelectorAll('.marker-swatch').forEach(btn => {
+                const active = btn.dataset.color === hex;
+                btn.classList.toggle('ring-2', active);
+                btn.classList.toggle('ring-offset-2', active);
+                btn.classList.toggle('ring-slate-800', active);
+            });
+            playSound('circle');
+            renderAllSections();
+        }
+
+        function toggleIrregularDrawer() {
+            const drawer = document.getElementById('irregularVerbsDrawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        function toggleFeedbackMode() {
+            state.instantMode = !state.instantMode;
+            const btn = document.getElementById('modeToggleBtn');
+            const icon = document.getElementById('modeIcon');
+            const label = document.getElementById('modeLabel');
+
+            if (state.instantMode) {
+                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-extrabold transition active:scale-95';
+                icon.textContent = '⚡';
+                label.textContent = 'تدريب فوري';
+                showToast('تم تفعيل وضع التدريب الفوري: يظهر التصحيح والشرح مباشرة عند وضع الدائرة ⚡', 'success');
+            } else {
+                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-extrabold transition active:scale-95';
+                icon.textContent = '🎯';
+                label.textContent = 'وضع الاختبار';
+                showToast('تم تفعيل وضع الاختبار الرسمي: يظهر التصحيح عند التحقق أو التسليم 🎯', 'info');
+            }
+            renderAllSections();
+            updateGlobalProgress();
+        }
+
+        /* =========================================================
+           8. GRADING, PROGRESS TRACKING & CERTIFICATE
+           ========================================================= */
+        function computeSectionStats(sec) {
+            const total = sec.questions.length;
+            const answered = sec.questions.filter(q => Boolean(state.answers[q.id])).length;
+            const correct = sec.questions.filter(q => state.answers[q.id] === q.answer).length;
+            return { total, answered, correct };
+        }
+
+        function updateGlobalProgress() {
+            let totalAns = 0, totalCorrect = 0;
+
+            SECTIONS.forEach(sec => {
+                const s = computeSectionStats(sec);
+                totalAns += s.answered;
+                totalCorrect += s.correct;
+                const badge = document.getElementById(`badge-${sec.key}`);
+                if (badge) {
+                    const showGradedCount = state.gradedSections[sec.id] || state.examSubmitted;
+                    badge.textContent = showGradedCount ? `(${s.correct}/${s.total}✓)` : `(${s.answered}/${s.total})`;
+                }
+            });
+
+            const pct = Math.round((totalAns / TOTAL_QUESTIONS) * 100);
+            document.getElementById('topProgressBar').style.width = `${pct}%`;
+
+            if (state.examSubmitted) {
+                document.getElementById('scorePillTitle').textContent = 'الدرجة';
+                document.getElementById('headerProgressValue').textContent = `${totalCorrect} / ${TOTAL_QUESTIONS}`;
+            } else {
+                document.getElementById('scorePillTitle').textContent = 'المُنجز';
+                document.getElementById('headerProgressValue').textContent = `${totalAns} / ${TOTAL_QUESTIONS}`;
+            }
+        }
+
+        function checkSection(secId) {
+            state.gradedSections[secId] = true;
+            const sec = SECTIONS.find(s => s.id === secId);
+            const stats = computeSectionStats(sec);
+
+            renderAllSections();
+            updateGlobalProgress();
+
+            if (stats.correct === stats.total) {
+                playSound('success');
+                launchConfetti(50);
+                showToast(`رائع! درجة كاملة في القسم ${secId} (${stats.correct}/${stats.total}) 🌟`, 'success');
+            } else {
+                playSound('error');
+                showToast(`نتيجة القسم ${secId}: ${stats.correct} من ${stats.total} — راجع الدوائر الخضراء والتفسير النحوي ✏️`, 'warning');
+            }
+        }
+
+        function submitFullExam() {
+            SECTIONS.forEach(sec => state.gradedSections[sec.id] = true);
+            state.examSubmitted = true;
+
+            renderAllSections();
+            updateGlobalProgress();
+
+            let totalCorrect = 0;
+            const breakdownHTML = SECTIONS.map(sec => {
+                const s = computeSectionStats(sec);
+                totalCorrect += s.correct;
+                const ok = s.correct === s.total;
+                return `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl ${ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-slate-50 border border-slate-200 text-slate-700'}">
+                        <span>${sec.id}️⃣ ${sec.titleEn}</span>
+                        <span class="en-text font-black px-2.5 py-0.5 rounded-lg ${ok ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900'}">${s.correct} / ${s.total}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const pct = Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+            const studentName = document.getElementById('studentNameInput').value.trim() || 'بطل القواعد';
+            const studentClass = document.getElementById('studentClassInput').value.trim();
+
+            document.getElementById('finalScoreFraction').textContent = `${totalCorrect}/${TOTAL_QUESTIONS}`;
+            document.getElementById('finalScorePercent').textContent = `${pct}%`;
+            document.getElementById('finalElapsedTime').textContent = formatTime(state.secondsElapsed);
+            document.getElementById('sectionBreakdownList').innerHTML = breakdownHTML;
+            document.getElementById('resultStudentLine').textContent = studentClass
+                ? `الطالب/ة: ${studentName} • الصف: ${studentClass}`
+                : `الطالب/ة: ${studentName}`;
+
+            if (pct === 100) {
+                document.getElementById('resultMedalEmoji').textContent = '👑';
+                document.getElementById('resultHeadline').textContent = 'علامة كاملة! FULL MARK بامتياز!';
+                playSound('fanfare');
+                launchConfetti(120);
+                speakEn('Congratulations! You got a full mark on Unit three Grammar two! Amazing work!');
+            } else if (pct >= 80) {
+                document.getElementById('resultMedalEmoji').textContent = '🏆';
+                document.getElementById('resultHeadline').textContent = 'أداء ممتاز جداً في القواعد!';
+                playSound('fanfare');
+                launchConfetti(75);
+                speakEn('Great job! Keep it up!');
+            } else if (pct >= 50) {
+                document.getElementById('resultMedalEmoji').textContent = '🌟';
+                document.getElementById('resultHeadline').textContent = 'محاولة جيدة! راجع الشرح النحوي للوصول للعلامة الكاملة';
+                playSound('success');
+            } else {
+                document.getElementById('resultMedalEmoji').textContent = '📚';
+                document.getElementById('resultHeadline').textContent = 'راجع الإجابات الصحيحة والتفسير وحاول مجدداً!';
+                playSound('error');
+            }
+
+            document.getElementById('certificateModal').classList.remove('hidden');
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificateModal').classList.add('hidden');
+        }
+
+        /* =========================================================
+           9. NAVIGATION, TIMER, RESET & UTILITIES
+           ========================================================= */
+        function switchView(viewKey) {
+            state.currentView = viewKey;
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const active = btn.dataset.tab === viewKey;
+                btn.className = active
+                    ? 'nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-700 text-white shadow-sm transition'
+                    : 'nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-olive-50 text-olive-800 hover:bg-olive-100 transition';
+            });
+            renderAllSections();
+        }
+
+        function openResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function confirmResetExam() {
+            state.answers = {};
+            state.gradedSections = {};
+            state.examSubmitted = false;
+            state.secondsElapsed = 0;
+
+            closeResetModal();
+            closeCertificateModal();
+            renderAllSections();
+            updateGlobalProgress();
+            showToast('تمت إعادة الاختبار بنجاح — بالتوفيق! 🌟', 'info');
+        }
+
+        function toggleSfx() {
+            state.sfxEnabled = !state.sfxEnabled;
+            document.getElementById('sfxIcon').textContent = state.sfxEnabled ? '🔊' : '🔇';
+            showToast(state.sfxEnabled ? 'تم تشغيل المؤثرات الصوتية' : 'تم كتم المؤثرات الصوتية', 'info');
+        }
+
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (!state.examSubmitted) {
+                    state.secondsElapsed++;
+                    const el = document.getElementById('examTimer');
+                    if (el) el.textContent = formatTime(state.secondsElapsed);
+                }
+            }, 1000);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-700 text-white',
+                warning: 'bg-amber-600 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-extrabold text-center transform transition-all duration-300 opacity-0 translate-y-4`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-4'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => toast.remove(), 320);
+            }, 2700);
+        }
+
+        function launchConfetti(count = 80) {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#f59e0b', '#10b981', '#b85630', '#3b82f6', '#ec4899', '#eab308'];
+            const particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 100,
+                r: 5 + Math.random() * 6,
+                vx: (Math.random() - 0.5) * 6,
+                vy: 3 + Math.random() * 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rot: Math.random() * 360,
+                vrot: (Math.random() - 0.5) * 12
+            }));
+            let frames = 0;
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.08;
+                    p.rot += p.vrot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+                    ctx.restore();
+                });
+                if (++frames < 105) requestAnimationFrame(step);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            requestAnimationFrame(step);
+        }
+
+        /* =========================================================
+           10. INITIALIZATION ON WINDOW LOAD
+           ========================================================= */
+        window.onload = function () {
+            loadSpeechVoices();
+            renderAllSections();
+            updateGlobalProgress();
+            startTimer();
+        };
+    </script>
+</body>
+</html>
